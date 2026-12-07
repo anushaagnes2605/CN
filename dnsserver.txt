@@ -1,0 +1,23 @@
+import java.net.*;
+
+class dnsserver {
+    public static void main(String args[]) throws Exception {
+        DatagramSocket s = new DatagramSocket(1362);
+        byte b[] = new byte[1024];
+
+        while(true) {
+            DatagramPacket p = new DatagramPacket(b, b.length);
+            s.receive(p);
+
+            String name = new String(p.getData(), 0, p.getLength());
+            String ip = "Host Not Found";
+
+            if(name.equals("google.com")) ip = "8.8.8.8";
+            if(name.equals("gmail.com")) ip = "8.8.4.4";
+            if(name.equals("zoho.com")) ip = "1.2.3.4";
+
+            byte d[] = ip.getBytes();
+            s.send(new DatagramPacket(d, d.length, p.getAddress(), p.getPort()));
+        }
+    }
+}

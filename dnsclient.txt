@@ -1,0 +1,22 @@
+import java.net.*;
+import java.util.*;
+
+class dnsclient {
+    public static void main(String args[]) throws Exception {
+        DatagramSocket s = new DatagramSocket();
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter hostname: ");
+        byte b[] = sc.nextLine().getBytes();
+
+        s.send(new DatagramPacket(b, b.length,
+            InetAddress.getLocalHost(), 1362));
+
+        b = new byte[1024];
+        DatagramPacket p = new DatagramPacket(b, b.length);
+        s.receive(p);
+
+        System.out.println("IP Address: " + new String(p.getData(), 0, p.getLength()));
+        s.close();
+    }
+}

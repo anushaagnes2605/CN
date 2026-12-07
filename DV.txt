@@ -1,0 +1,42 @@
+import java.util.*;
+
+class dv {
+    public static void main(String[] args) {
+        Scanner s = new Scanner(System.in);
+
+        System.out.print("Enter the number of nodes: ");
+        int n = s.nextInt();
+
+        int[][] c = new int[n][n];
+        System.out.println("Enter the cost matrix:");
+        for(int i=0;i<n;i++)
+            for(int j=0;j<n;j++)
+                c[i][j] = s.nextInt();
+
+        int[][] d = new int[n][n];
+        int[][] hop = new int[n][n];
+
+        for(int i=0;i<n;i++)
+            for(int j=0;j<n;j++) {
+                d[i][j] = c[i][j];
+                hop[i][j] = j;
+            }
+
+        for(int k=0;k<n;k++)
+            for(int i=0;i<n;i++)
+                for(int j=0;j<n;j++)
+                    if(d[i][k] + d[k][j] < d[i][j]) {
+                        d[i][j] = d[i][k] + d[k][j];
+                        hop[i][j] = hop[i][k];
+                    }
+
+        for(int i=0;i<n;i++) {
+            System.out.println("\n--- Routing Table for Router " + (char)('A'+i) + " ---");
+            System.out.println("Destination\tDistance\tNext Hop");
+
+            for(int j=0;j<n;j++)
+                System.out.println((char)('A'+j) + "\t\t" + d[i][j] + "\t\t" +
+                    (i==j ? "-" : (char)('A'+hop[i][j])));
+        }
+    }
+}
