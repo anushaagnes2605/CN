@@ -1,0 +1,22 @@
+Step 1: Install Wireshark
+sudo apt update
+sudo apt install wireshark
+When asked “Should non-superusers be able to capture packets?”, select Yes (optional, allows capture
+without sudo).
+Step 2: Install traceroute (if not installed)
+sudo apt install traceroute
+Step 3: Open Wireshark
+sudo wireshark
+(You can also open it from the Applications menu.)
+Step 4: Start capture
+Double-click the active interface (e.g., eth0, wlan0, enp0s3).
+Step 5: Filter ICMP packets
+In the display filter bar, type icmp and press Enter.
+Step 6: Run ping in a terminal (Konsole)
+ping www.sudo.com
+Press Ctrl + C after a few replies.
+Step 7: Run traceroute in the same terminal
+traceroute www.google.com
+Step 8: Examine the captured packets
+Return to Wireshark and click the red square (Stop) button.
+Select individual ICMP packets and expand the Ethernet, IP and ICMP layers in the packet details pane.

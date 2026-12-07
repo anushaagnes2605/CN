@@ -1,0 +1,51 @@
+
+set ns [new Simulator]
+set tr [open sliding.tr w]
+$ns trace-all $tr
+set cw [open cwnd.tr w]
+
+set n0 [$ns node]
+set n1 [$ns node]
+$ns duplex-link $n0 $n1 0.2Mb 200ms DropTail
+$ns queue-limit $n0 $n1 10
+
+set tcp [new Agent/TCP]
+$tcp set windowInit_ 4
+$tcp set maxcwnd_ 4
+$tcp set packetSize_ 500
+$ns attach-agent $n0 $tcp
+
+set sink [new Agent/TCPSink]
+$ns attach-agent $n1 $sink
+$ns connect $tcp $sink
+
+set ftp [new Application/FTP]
+$ftp attach-agent $tcp
+
+proc record {} {
+    global ns tcp cw
+    puts $cw "[$ns now] [$tcp set cwnd_]"
+    $ns at [expr [$ns now]+0.1] "record"
+}
+
+proc finish {} {
+    global ns tr cw
+    $ns flush-trace
+    close $tr
+    close $cw
+    puts "Simulation finished"
+    exit 0
+}
+
+$ns at 0.1 "$ftp start"
+$ns at 3.5 "$ftp stop"
+$ns at 0.0 "record"
+$ns at 5.0 "finish"
+$ns run
+
+
+Gnuplot
+set xlabel "Time (s)"
+set ylabel "cwnd (packets)"
+set title "Congestion Window"
+plot "cwnd.tr" using 1:2 with lines title "Congestion Window"
